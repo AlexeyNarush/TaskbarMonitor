@@ -15,7 +15,7 @@ The main app has **no NuGet packages at all**. Everything there is Win32 P/Invok
 
 ## Pinning procedure
 
-1. The first `scripts\build.ps1` creates `src\*\packages.lock.json`. Review it, then commit it.
+1. The first `scripts\build.ps1` creates the helper's `packages.lock.json`. Review it, then commit it. The main app has no NuGet packages and no lock file: single-file publishing adds an SDK-version-specific `Microsoft.NET.ILLink.Tasks` package that would make a lock file break on every SDK update.
 2. From then on, build with `scripts\build.ps1 -Locked`, so restore fails if anything would resolve
    differently from the committed lock file.
 3. `NuGet.config` clears all sources except nuget.org and enables package source mapping.

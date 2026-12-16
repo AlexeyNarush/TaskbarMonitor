@@ -13,6 +13,10 @@
     <PublishSingleFile>true</PublishSingleFile>
     <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
     <DebugType>embedded</DebugType>
+    <!-- No third-party packages here. Single-file publishing makes the SDK add its own
+         Microsoft.NET.ILLink.Tasks package, whose version follows the installed SDK, so a lock file
+         would break on every SDK update. The helper (the only project with NuGet packages) keeps its lock. -->
+    <RestorePackagesWithLockFile>false</RestorePackagesWithLockFile>
   </PropertyGroup>
   <ItemGroup>
     <Compile Include="..\Shared\PipeContract.cs" Link="Shared\PipeContract.cs" />
