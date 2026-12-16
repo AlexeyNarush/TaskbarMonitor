@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Unprivileged UI process. Zero NuGet dependencies: only the .NET runtime and Win32.
+       Published as ONE self-contained, compressed exe: runs on any Windows 11 x64 PC without
+       installing .NET. -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <AssemblyName>TaskbarMonitor</AssemblyName>
+    <RootNamespace>TaskbarMonitor</RootNamespace>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>app.ico</ApplicationIcon>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <SelfContained>true</SelfContained>
+    <PublishSingleFile>true</PublishSingleFile>
+    <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+    <DebugType>embedded</DebugType>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="..\Shared\PipeContract.cs" Link="Shared\PipeContract.cs" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,7 @@
+<Solution>
+  <Folder Name="/shared/">
+    <File Path="src/Shared/PipeContract.cs" />
+  </Folder>
+  <Project Path="src/TaskbarMonitor/TaskbarMonitor.csproj" />
+  <Project Path="src/TaskbarMonitor.CpuTempHelper/TaskbarMonitor.CpuTempHelper.csproj" />
+</Solution>

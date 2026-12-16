@@ -1,0 +1,37 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    Optional, privileged helper. The ONLY component that runs elevated and the ONLY one with a
+    third-party dependency (LibreHardwareMonitorLib, which talks to the PawnIO driver).
+    Self-contained so the elevated process never resolves a .NET runtime via DOTNET_ROOT or other
+    user-controlled environment variables.
+  -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <AssemblyName>TaskbarMonitor.CpuTempHelper</AssemblyName>
+    <RootNamespace>TaskbarMonitor.CpuTempHelper</RootNamespace>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <SelfContained>true</SelfContained>
+    <InvariantGlobalization>true</InvariantGlobalization>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- Pinned exact version ([x] = exact match). Purpose: CPU package temperature via PawnIO. -->
+    <PackageReference Include="LibreHardwareMonitorLib" Version="[0.9.6]" />
+
+    <!--
+      Attack-surface reduction: LHM depends on these packages, but only its Memory (DIMM SPD) and
+      Storage (SMART) groups use them, and this helper enables only the CPU group (checked against the
+      LHM v0.9.6 source; see docs/SECURITY.md S3). ExcludeAssets="all" on a direct reference keeps their
+      DLLs out of the build output entirely, so they cannot be loaded into the elevated process.
+        RAMSPDToolkit-NDD: SMBus/SPD access; contains a WinRing0 driver *interface* (no driver binary).
+        DiskInfoToolkit:   raw disk SMART/IOCTL access.
+        BlackSharp.Core:   utility library used only by the two above.
+      The `selftest` step in scripts/build.ps1 confirms the helper still runs without them.
+    -->
+    <PackageReference Include="RAMSPDToolkit-NDD" Version="[1.4.2]" ExcludeAssets="all" PrivateAssets="all" />
+    <PackageReference Include="DiskInfoToolkit" Version="[1.1.2]" ExcludeAssets="all" PrivateAssets="all" />
+    <PackageReference Include="BlackSharp.Core" Version="[1.0.7]" ExcludeAssets="all" PrivateAssets="all" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="..\Shared\PipeContract.cs" Link="Shared\PipeContract.cs" />
+  </ItemGroup>
+</Project>

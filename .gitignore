@@ -1,0 +1,10 @@
+bin/
+obj/
+artifacts/
+.vs/
+*.user
+# local run logs
+build.log
+run.log
+build-output.txt
+logs/
